@@ -10,9 +10,13 @@ import '../../styles/v3/projects.css'
 // grilla de tarjetas de la home, con el mismo diseño.
 const ORDER = [
   'warner-channel',
+  'warner-tv-brand-hub',
   'bimbo',
   'charms-ikis',
+  'performance-lab',
   'artesano-eleva-tus-sentidos',
+  'soluu',
+  'brand-hub',
   'danet-shake',
   'espn-scrum-mundial-2023',
   'invasion-marvel',

@@ -11,7 +11,29 @@
       }
       gtag("js", new Date());
 
-      gtag("config", "G-S4Y605DSRM");
+      // El código del enlace del correo (?r=...) se guarda en la sesión y se
+      // quita de la URL antes de que GA4 lea la página: así no llega a Google.
+      // Lo lee la página de precios (src/pages/v3/Pricing.jsx).
+      (function () {
+        try {
+          var u = new URL(window.location.href);
+          var r = u.searchParams.get("r");
+          if (r) {
+            sessionStorage.setItem("tinge-precios-r", r);
+            u.searchParams.delete("r");
+            history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+          }
+        } catch (e) {}
+      })();
+
+      // Vistas de página: las cuenta GA4 solo (carga de página y cambios de
+      // URL, la opción que Google recomienda para sitios de una sola página).
+      // Los demás eventos los manda la app (src/lib/medicion.js).
+      // Solo se configura en tingestudio.co y en las vistas previas de Netlify:
+      // las pruebas locales (localhost o la IP de la red) no llegan a Google.
+      if (/(^|\.)tingestudio\.co$|\.netlify\.app$/.test(window.location.hostname)) {
+        gtag("config", "G-S4Y605DSRM");
+      }
     </script>
     <title>Tinge Studio</title>
     <meta content="Tinge Studio" property="og:title" />

@@ -14,6 +14,8 @@ import CaseStudyV3 from './pages/v3/CaseStudy.jsx'
 import ContactV3 from './pages/v3/Contact.jsx'
 import ProjectsV3 from './pages/v3/Projects.jsx'
 import SegmentLanding from './pages/v3/SegmentLanding.jsx'
+import Pricing from './pages/v3/Pricing.jsx'
+import { medirPagina, medirCaso, medirContacto, canalDe } from './lib/medicion.js'
 
 import error404Html from './pages/raw/404.html?raw'
 
@@ -31,6 +33,36 @@ function ScrollToTop() {
   return null
 }
 
+// Medición (GA4 + píxel de Meta) en todo el sitio:
+// - vista de página en cada ruta y vista de caso en /proyecto/:slug
+//   (la vista de precios la manda /precios cuando sabe el país);
+// - clic en WhatsApp, agenda, correo o /contact en cualquier página.
+function Medicion() {
+  const { pathname } = useLocation()
+  // PageView de Meta: solo al cargar; los cambios de ruta los cuenta el píxel.
+  useEffect(() => { medirPagina() }, [])
+  useEffect(() => {
+    const caso = pathname.match(/^\/proyecto(?:-v3)?\/([^/]+)/)
+    if (caso) medirCaso(caso[1])
+  }, [pathname])
+  useEffect(() => {
+    const onClick = (e) => {
+      const el = e.target.closest && e.target.closest('a, button')
+      if (!el) return
+      const canal = canalDe(el)
+      if (!canal) return
+      let pais = null
+      if (window.location.pathname === '/precios') {
+        try { pais = sessionStorage.getItem('tinge-precios-pais') } catch { /* sin sesión */ }
+      }
+      medirContacto(canal, window.location.pathname, pais)
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [])
+  return null
+}
+
 // Redirect del detalle Webflow viejo al caso nuevo (misma slug).
 function RedirectProject() {
   const { slug } = useParams()
@@ -42,6 +74,7 @@ function GlobalLanguageToggle() {
   const { pathname } = useLocation()
   const v3 = pathname === '/' || pathname === '/contact' || pathname === '/work' ||
     pathname === '/entretenimiento' || pathname === '/consumo-masivo' ||
+    pathname === '/proyectos' || pathname === '/precios' ||
     pathname.startsWith('/ejemplo') || pathname.startsWith('/proyecto')
   if (v3) return null
   return <LanguageToggle />
@@ -52,6 +85,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <Medicion />
       <GlobalLanguageToggle />
       <Routes>
         <Route path="/" element={<HomeV3 />} />
@@ -64,6 +98,7 @@ export default function App() {
         <Route path="/project/:slug" element={<RedirectProject />} />
         <Route path="/project-old/:slug" element={<ProjectDetailPage />} />
 
+        <Route path="/precios" element={<Pricing />} />
         <Route path="/contact" element={<ContactV3 />} />
         <Route path="/contact-old" element={<ContactPage />} />
         <Route path="/ejemplo" element={<LandingDemo />} />

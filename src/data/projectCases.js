@@ -333,4 +333,142 @@ export const projectCases = {
     ],
     quotes: [],
   },
+
+  // ── Casos de branding (dic 2026) ─────────────────────────────────────────
+  // Textos tomados del borrador «Casos de branding para la web de TINGE».
+  // Sin cifras de resultado hasta tener una fuente; sin citas hasta tener permiso.
+  // Falta el permiso de cada cliente antes de publicar (ver docs/PENDIENTES.md).
+
+  soluu: {
+    slug: 'soluu',
+    tag: 'Estrategia + Identidad de marca',
+    client: 'Soluu, Tus espacios listos',
+    company: 'Soluu',
+    category: 'Branding',
+    year: '2021',
+    problema:
+      'Una marca nueva de mantenimiento y reformas para hogares, empresas y conjuntos en Bogotá.',
+    story: [
+      {
+        label: 'El reto',
+        text: 'Lograr que la gente le abra la puerta de su casa a una marca que nadie conocía, en un mercado lleno de servicios informales.',
+      },
+      {
+        label: 'La solución',
+        text: 'Una estrategia y una identidad cercanas, simples y confiables, llevadas a cada punto de contacto.',
+      },
+    ],
+    concepto: 'Tú haz el clic. Nosotros hacemos el resto.',
+    serviciosList: ['Estrategia de marca', 'Diseño de identidad', 'Tono de voz y mensajes', 'Uniformes y papelería', 'Brochure y redes sociales'],
+    metrics: [],
+    cover: '/casos/soluu-cover.jpg',
+    visuals: [
+      { type: 'image', src: '/casos/soluu-cover.jpg', alt: 'Soluu, identidad de marca' },
+      { type: 'image', src: '/casos/soluu-logo-sistema.jpg', alt: 'Soluu, sistema de logo y colores' },
+      { type: 'image', src: '/casos/soluu-uniforme.jpg', alt: 'Soluu, uniforme' },
+      { type: 'image', src: '/casos/soluu-casco.jpg', alt: 'Soluu, casco con marca' },
+      { type: 'image', src: '/casos/soluu-redes.jpg', alt: 'Soluu, piezas para redes sociales' },
+    ],
+    quotes: [],
+  },
+
+  'performance-lab': {
+    slug: 'performance-lab',
+    tag: 'Identidad + Campaña de lanzamiento',
+    client: 'Performance Lab by Promitec',
+    company: 'Promitec',
+    category: 'Branding',
+    year: '2026',
+    problema:
+      'Promitec, empresa colombiana de biotecnología para nutrición animal, lanzó Performance Lab, un programa para productores avícolas y porcícolas. Necesitaba una marca propia para salir al mercado.',
+    story: [
+      {
+        label: 'El reto',
+        text: 'Darle identidad a un servicio técnico sin perder el respaldo de Promitec, y tenerla lista para su lanzamiento en feria.',
+      },
+      {
+        label: 'La solución',
+        text: 'Una marca que habla de rendimiento, con un universo visual oscuro y verde y un concepto que guía cada pieza.',
+      },
+    ],
+    concepto: 'El campo no solo se mide, se entrena.',
+    serviciosList: ['Concepto creativo', 'Logo e identidad', 'Style guide web', 'Key visual, cenefa y backing', 'Logo animado, invitación y carrusel'],
+    metrics: [],
+    cover: '/casos/performance-lab-logo.jpg',
+    // Videos primero. El carrusel (4:5) y el backing (1:1) van en par.
+    visuals: [
+      { type: 'video', src: '/casos/performance-lab-logo.mp4', alt: 'Performance Lab, logo animado' },
+      { type: 'image', src: '/casos/performance-lab-kv-avicola.jpg', alt: 'Performance Lab, key visual avícola' },
+      { type: 'image', src: '/casos/performance-lab-kv-porcicola.jpg', alt: 'Performance Lab, key visual porcícola' },
+      { type: 'image', src: '/casos/performance-lab-carrusel.jpg', alt: 'Performance Lab, carrusel para redes', orient: 'v' },
+      { type: 'image', src: '/casos/performance-lab-backing.jpg', alt: 'Performance Lab, backing del stand', orient: 'v' },
+    ],
+    quotes: [],
+  },
+
+  'warner-tv-brand-hub': {
+    slug: 'warner-tv-brand-hub',
+    tag: 'Hub de marca + Sistema de producción',
+    client: 'Warner TV Brand Hub',
+    company: 'Warner Bros. Discovery',
+    category: 'Brand Hub',
+    year: '2026',
+    problema:
+      'El rebranding de Warner TV tenía que vivir en el día a día de los equipos de on-air, digital y proveedores en toda Latinoamérica.',
+    story: [
+      {
+        label: 'El reto',
+        text: 'Que cada equipo y cada proveedor usara la marca nueva igual, sin pedir archivos por correo ni esperar respuestas.',
+      },
+      {
+        label: 'La solución',
+        text: 'Un sitio privado con el style guide completo, el toolkit de marca y los archivos listos para descargar: una sola fuente para producir.',
+      },
+    ],
+    serviciosList: ['Arquitectura y diseño del hub', 'Style guide digital', 'Toolkit en 7 categorías', 'Centro de descargas', 'Desarrollo y publicación'],
+    metrics: [],
+    cover: '/casos/wbtv-hub-home.jpg',
+    visuals: [
+      { type: 'image', src: '/casos/wbtv-hub-home.jpg', alt: 'Warner TV Brand Hub, inicio del hub' },
+      { type: 'image', src: '/casos/wbtv-hub-toolkit-cover.jpg', alt: 'Warner TV, toolkit digital', orient: 'v' },
+      { type: 'image', src: '/casos/wbtv-hub-toolkit-quotes.jpg', alt: 'Warner TV, plantilla de quotes del toolkit', orient: 'v' },
+    ],
+    quotes: [
+      {
+        text: 'Estamos muy contentos con el resultado de este proyecto y agradecidos por el profesionalismo con el que encararon el trabajo.',
+        role: 'Art Manager | Basic Brands',
+        company: 'Warner Bros. Discovery',
+      },
+    ],
+  },
+
+  'brand-hub': {
+    slug: 'brand-hub',
+    tag: 'Hub de contenido de marca',
+    client: 'Brand Hub, tu marca en un solo lugar',
+    company: 'TINGE',
+    category: 'Brand Hub',
+    year: '2026',
+    problema:
+      'Los manuales en PDF se pierden entre correos y versiones. Llevamos la marca a un sitio privado donde equipos, agencias y proveedores encuentran todo.',
+    story: [
+      {
+        label: 'El reto',
+        text: 'Evitar que circulen versiones distintas de la marca y que cada pieza nueva empiece desde cero.',
+      },
+      {
+        label: 'La solución',
+        text: 'Un sitio con clave que reúne logo, color, tipografía, universo visual, aplicaciones y reglas de uso, con un centro de descargas de archivos oficiales.',
+      },
+    ],
+    serviciosList: ['Auditoría del material de marca', 'Style guide navegable', 'Centro de descargas', 'Diseño y desarrollo web', 'Publicación en la infraestructura del cliente'],
+    metrics: [],
+    cover: '/casos/wbtv-hub-home.jpg',
+    visuals: [
+      { type: 'image', src: '/casos/wbtv-hub-home.jpg', alt: 'Brand Hub de Warner TV' },
+      { type: 'image', src: '/casos/wbtv-hub-toolkit-cover.jpg', alt: 'Toolkit digital de Warner TV', orient: 'v' },
+      { type: 'image', src: '/casos/wbtv-hub-toolkit-cover-vertical.jpg', alt: 'Pieza vertical del toolkit de Warner TV', orient: 'v' },
+    ],
+    quotes: [],
+  },
 }
