@@ -5,8 +5,10 @@
 //   10-dic-2026. La etiqueta base está en index.html y cuenta sola las vistas
 //   de página (carga y cambios de URL, medición mejorada). Aquí se mandan los
 //   demás eventos.
-// Meta: «Píxel web TINGE» (1472674947664510). La app manda el PageView de
-//   cada ruta.
+// Meta: «Píxel web TINGE» (1472674947664510). La app manda el PageView de la
+//   carga de la página; los cambios de ruta los cuenta el píxel solo (escucha
+//   el historial del navegador). Probado en la vista previa del 10-dic-2026:
+//   un PageView mandado a mano después del primero, Meta no lo envía.
 // Fuera del sitio real cada evento se anota en la consola como «[medición] …».
 //
 // Eventos (GA4 · Meta):
@@ -37,11 +39,6 @@ function pixel() {
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  // La app manda su propio PageView en cada ruta. disablePushState no está en
-  // la doc de Meta (revisada el 10-dic-2026): se deja por si el píxel cuenta
-  // solo los cambios de ruta. Con el ID real, revisar con Meta Pixel Helper que
-  // cada página dé un solo PageView.
-  window.fbq.disablePushState = true
   window.fbq('init', PIXEL_ID)
   pixelListo = true
   return true
@@ -61,7 +58,8 @@ function enviar(ga, meta) {
   }
 }
 
-// Vista de página para Meta. En GA4 la cuenta la medición mejorada.
+// Vista de la primera página para Meta (una vez por carga). En GA4 la cuenta
+// la medición mejorada.
 export function medirPagina() {
   enviar(null, ['PageView'])
 }

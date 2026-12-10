@@ -47,10 +47,12 @@ function usePais() {
   })
 
   useEffect(() => {
-    const r = new URLSearchParams(search).get('r') || codigoGuardado(true)
+    const enUrl = new URLSearchParams(search).get('r')
+    const r = enUrl || codigoGuardado(true)
     if (r && CODIGOS_ENLACE[r]) {
       guardar(CODIGOS_ENLACE[r])
-      navigate('/precios', { replace: true }) // URL limpia, sin el código
+      // URL limpia, sin el código (index.html ya la limpia en la carga).
+      if (enUrl) navigate('/precios', { replace: true })
       return
     }
     if (pais) return

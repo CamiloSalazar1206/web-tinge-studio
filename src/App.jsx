@@ -39,8 +39,9 @@ function ScrollToTop() {
 // - clic en WhatsApp, agenda, correo o /contact en cualquier página.
 function Medicion() {
   const { pathname } = useLocation()
+  // PageView de Meta: solo al cargar; los cambios de ruta los cuenta el píxel.
+  useEffect(() => { medirPagina() }, [])
   useEffect(() => {
-    medirPagina()
     const caso = pathname.match(/^\/proyecto(?:-v3)?\/([^/]+)/)
     if (caso) medirCaso(caso[1])
   }, [pathname])
