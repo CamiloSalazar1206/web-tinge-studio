@@ -20,8 +20,10 @@ Actualizado: 10-dic-2026
     la API de conversiones). Ya está en `PIXEL_ID`. Igual que GA4, solo manda
     datos desde tingestudio.co y *.netlify.app; en local solo anota en la
     consola.
-  - Con el sitio publicado: Meta Pixel Helper (un PageView por página) y
-    tiempo real o DebugView de GA4 (una vista por página, sin `?r=`).
+  - Probado en la vista previa de Netlify (10-dic-2026): una vista por página
+    en GA4 y en Meta, al cargar y al cambiar de ruta, sin `?r=`. Meta descarta
+    un PageView mandado a mano después del primero: la app manda solo el de
+    la carga y el píxel cuenta los cambios de ruta.
 - [ ] **/precios por país** — país por el enlace del correo (`?r=` con los
   códigos de `src/data/precios.js`) o por la IP con la edge function
   `netlify/edge-functions/pais.js` (`/api/pais`). En local no hay IP: sin
@@ -36,7 +38,8 @@ Actualizado: 10-dic-2026
 
 ## Contenido de casos
 
-- [ ] **Permisos de los casos de branding nuevos** (Soluu, Performance Lab
+- [ ] **Permisos de los casos de branding nuevos** (publicados el 10-dic-2026
+  por decisión de Jonathan, sabiendo que faltan los permisos) (Soluu, Performance Lab
   by Promitec, Warner TV Brand Hub, Brand Hub): confirmar con cada cliente
   antes de publicar. Los correos de Promitec traen aviso de confidencialidad y
   el hub de Warner es una herramienta interna.
