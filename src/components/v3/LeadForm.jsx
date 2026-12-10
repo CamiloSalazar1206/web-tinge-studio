@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { medirLead } from '../../lib/medicion.js'
 
 // Form de leads (Netlify Forms, name="Contact") con anti-spam: honeypot +
 // trampa de tiempo. `origen` marca de qué landing llega el lead.
@@ -24,6 +25,7 @@ export default function LeadForm({ origen = 'contacto' }) {
         body: new URLSearchParams(data).toString(),
       })
       setStatus(res.ok ? 'ok' : 'error')
+      if (res.ok) medirLead(origen)
     } catch {
       setStatus('error')
     }

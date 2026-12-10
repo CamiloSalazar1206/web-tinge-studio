@@ -1,0 +1,71 @@
+/* =========================================================================
+   TINGE v3 · PRECIOS — un país a la vez, tarjetas por plan.
+   Requiere base.css (y contact.css para la vista de cotizar).
+   ========================================================================= */
+
+.rc-pr-hero { padding: 160px var(--pad) 40px; max-width: 1200px; margin: 0 auto; }
+.rc-pr-cargando { min-height: 70vh; }
+.rc .rc-pr-title { font-size: clamp(44px, 6vw, 92px); line-height: 0.95; margin-bottom: 22px; max-width: 14ch; }
+.rc-pr-sub { font-size: clamp(15px, 1.4vw, 18px); line-height: 1.55; color: var(--muted); max-width: 52ch; }
+
+.rc-pr-prod { padding: 70px var(--pad) 30px; max-width: 1200px; margin: 0 auto; }
+.rc-pr-prod-head { margin-bottom: 34px; }
+
+.rc-pr-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
+.rc-pr-grid-5 { grid-template-columns: repeat(5, 1fr); }
+.rc-pr-grid > * { display: flex; }
+
+.rc-pr-plan { display: flex; flex-direction: column; gap: 18px; width: 100%; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.rc-pr-nivel { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--blue); margin-bottom: 8px; }
+.rc .rc-pr-nombre { font-size: 22px; line-height: 1.1; margin-bottom: 8px; }
+.rc-pr-para { font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+.rc-pr-precio { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rc-pr-valor { font-family: 'Klein Text', 'Inter Tight', sans-serif; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; color: var(--ink); white-space: nowrap; }
+.rc-pr-valor-sm { font-size: 24px; }
+.rc-pr-meta { font-size: 11px; line-height: 1.4; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+
+.rc-pr-incluye { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; flex: 1; }
+.rc-pr-incluye li { padding-left: 16px; position: relative; }
+.rc-pr-incluye li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.rc-pr-tiempo { font-size: 12px; color: var(--muted); }
+
+.rc-pr-nota { margin-top: 20px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+.rc-pr-cta { padding: 70px var(--pad) 110px; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.rc-pr-legal { font-size: 13px; color: var(--muted); max-width: 70ch; padding-top: 24px; border-top: 1px solid var(--line); }
+.rc .rc-pr-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; }
+
+.rc-pr-btn { margin-top: 30px; border: 0; cursor: pointer; font-family: inherit; }
+
+@media (max-width: 1100px) {
+  .rc-pr-grid, .rc-pr-grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .rc-pr-hero { padding-top: 120px; }
+  .rc-pr-grid, .rc-pr-grid-5 { grid-template-columns: 1fr; }
+}
+
+/* Grupos, extras y condiciones */
+.rc-pr-grupo + .rc-pr-grupo { margin-top: 34px; }
+.rc .rc-pr-h3 { font-size: 15px; font-weight: 600; margin: 0 0 16px; letter-spacing: 0.02em; }
+.rc-pr-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.rc-pr-plan-e { border-color: rgba(255, 255, 255, 0.35); }
+.rc-pr-desde { font-size: 13px; font-weight: 400; color: var(--muted); }
+.rc-pr-aviso { font-size: 12px; color: var(--muted); font-style: italic; }
+
+.rc-pr-extras { margin-top: 46px; }
+.rc-pr-extra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rc-pr-extra span { color: var(--muted); }
+.rc-pr-extra-v { text-align: right; }
+
+.rc-pr-cond { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 50px; margin-top: 46px; }
+.rc-pr-texto { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.rc-pr-no li::before { background: var(--muted); }
+
+@media (max-width: 900px) {
+  .rc-pr-grid-3 { grid-template-columns: 1fr; }
+  .rc-pr-extra { grid-template-columns: 1fr; gap: 4px; }
+  .rc-pr-extra-v { text-align: left; }
+  .rc-pr-cond { grid-template-columns: 1fr; }
+}
