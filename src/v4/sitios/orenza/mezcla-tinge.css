@@ -1,0 +1,402 @@
+/* Mezcla: base de orenza con TINGE. Colores de Agente_Diseno/marcas/tinge/marca.json (tono oscuro y neones). */
+@font-face { font-family: 'Klein Condensed'; src: url('/fonts/KleinCondensedExtrabold.otf') format('opentype'); font-weight: 800; font-display: swap; }
+
+.or--tinge {
+  --neon-azul: linear-gradient(100deg, #4141FF 0%, #4141FF 30%, #5a7bff 45%, #76FFE9 55%, #5a7bff 65%, #4141FF 80%, #4141FF 100%) 0 0 / 300% 100%;
+  --n0: #212126; --n1: #28282E; --n2: #303037; --n3: #3C3C44; --g5: #4A4A53; --g4: #5E5E66;
+  --g3: rgba(251,255,238,.45); --g2: rgba(251,255,238,.72); --g1: rgba(251,255,238,.88); --claro: #FBFFEE;
+  --azul: #4141FF; --menta: #76FFE9;
+  background: var(--n0); color: #FBFFEE;
+}
+.or--tinge .or-nav { background: rgba(33,33,38,.72); }
+.or--tinge .or-nav__tabs { background: #17171B; }
+.or--tinge .or-nav__tabs a.is-activa { background: #FBFFEE; color: #212126; }
+.or--tinge .or-hero__card { background: #17171B; }
+.or--tinge .or-hero__h1--klein { font: 800 clamp(96px, 12vw, 200px)/.82 'Klein Condensed', 'Archivo', sans-serif; letter-spacing: 0; }
+.or--tinge .or-hero__h1--klein .or-palabra { will-change: auto; }
+.mz-punto-azul { color: var(--azul); }
+.or--tinge .or-tag .or-punto, .or--tinge .or-enlace .or-punto { background: var(--azul); }
+.or--tinge .or-enlace { color: var(--menta); border-bottom-color: rgba(118,255,233,.35); }
+.or--tinge .or-enlace--oscuro { color: var(--azul); border-bottom-color: rgba(65,65,255,.35); }
+.or--tinge .or-caja__card { color: #212126; }
+.or--tinge .or-oscuro { color: #212126; }
+.or--tinge .or-serv__nombres li.is-activo { color: #FBFFEE; }
+.or--tinge .or-serv__nombres li.is-activo .or-mono { color: var(--azul); }
+.or--tinge .or-cliente:hover { background: var(--azul); }
+.or--tinge .or-paso__num { color: var(--azul); }
+.or--tinge .or-barra span { background: var(--menta); }
+.or--tinge .or-pie__marca p { color: var(--n2); }
+.mz-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.or--tinge .or-hero__fondo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,23,27,.2), rgba(23,23,27,.55)); pointer-events: none; }
+
+/* ===== Botones mezclados ===== */
+.mz { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 9px; font: 600 13px/1 'Geist', sans-serif; letter-spacing: -.01em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: color .4s, padding .5s cubic-bezier(.165,.84,.44,1); }
+.mz__fondo { position: absolute; inset: 0; z-index: -2; transition: background .4s; }
+.mz__txt { position: relative; }
+.mz--claro { color: #212126; } .mz--claro .mz__fondo { background: #FBFFEE; }
+.mz--linea { color: #FBFFEE; box-shadow: inset 0 0 0 1px rgba(251,255,238,.28); } .mz--linea .mz__fondo { background: transparent; }
+.mz--oscuro { color: #FBFFEE; } .mz--oscuro .mz__fondo { background: #212126; }
+
+/* 1 · orenza: el punto crece hasta llenar el botón de azul */
+.mz__punto { position: relative; z-index: -1; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform .7s cubic-bezier(.16,1,.3,1), background .25s; }
+.mz--punto:hover { color: #FBFFEE; }
+.mz--punto:hover .mz__punto { background: var(--azul, #4141FF); transform: scale(70); }
+
+/* 2 · dhnn: píldora con el círculo de la flecha que salta de derecha a izquierda */
+.mz--pildora { border-radius: 999px; padding: 0 5px 0 20px; }
+.mz__circ { flex: none; display: grid; place-items: center; height: 34px; border-radius: 50%; background: #4141FF; color: #FBFFEE; font-size: 15px; overflow: hidden; transition: width .5s cubic-bezier(.165,.84,.44,1), opacity .4s, transform .6s cubic-bezier(.34,1.56,.64,1); }
+.mz__circ--a { width: 0; opacity: 0; margin-left: -15px; margin-right: -5px; }
+.mz__circ--b { width: 34px; }
+.mz--pildora:hover { padding: 0 20px 0 5px; }
+.mz--pildora:hover .mz__circ--a { width: 34px; opacity: 1; margin-left: 0; margin-right: 0; }
+.mz--pildora:hover .mz__circ--b { width: 0; opacity: 0; margin-left: -15px; }
+
+/* 3 · dhnn + bungee: píldora menta, la flecha gira con resorte */
+.mz--flecha { border-radius: 999px; padding: 0 5px 0 20px; color: #212126; }
+.mz--flecha .mz__fondo { background: #76FFE9; }
+.mz--flecha .mz__circ--b { background: #212126; color: #76FFE9; }
+.mz--flecha:hover .mz__circ--b { transform: rotate(45deg) scale(1.08); }
+.mz--flecha.mz--oscuro .mz__fondo { background: #4141FF; } .mz--flecha.mz--oscuro { color: #FBFFEE; }
+
+/* 4 · plenty: degradado con los neones de TINGE que corre */
+/* Neón azul (estilo general de los botones): azul TINGE dominante con un toque de menta que corre */
+.mz--neon { color: #FBFFEE; border-radius: 999px; height: 46px; padding: 0 24px; font: 600 14px/1 'Geist', sans-serif; letter-spacing: -.005em; box-shadow: 0 6px 22px rgba(65,65,255,.35); }
+.mz--neon .mz__fondo { background: var(--neon-azul); animation: mz-neon 16s linear infinite; }
+.mz--neon:hover .mz__fondo { animation-duration: 6s; }
+.mz--neon:active { transform: scale(.97); }
+/* Secundario: borde en neón y texto crema (se distingue del principal) */
+.mz--neon.mz--linea { box-shadow: none; color: #FBFFEE; }
+.mz--neon.mz--linea .mz__fondo { background: var(--neon-azul); padding: 1.5px; border-radius: 999px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+.mz--neon.mz--linea:hover .mz__fondo { -webkit-mask: none; mask: none; }
+@keyframes mz-neon { to { background-position: 300% 0; } }
+
+/* 5 · bungee + orenza: vidrio esmerilado, «+» que gira 90° con resorte */
+.mz--vidrio { color: #FBFFEE; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(251,255,238,.22); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+.mz--vidrio .mz__fondo { background: rgba(251,255,238,.08); }
+.mz--vidrio.mz--claro .mz__fondo { background: rgba(251,255,238,.16); }
+.mz--vidrio.mz--oscuro { color: #212126; box-shadow: inset 0 0 0 1px rgba(33,33,38,.25); } .mz--vidrio.mz--oscuro .mz__fondo { background: rgba(33,33,38,.06); }
+.mz__mas { font: 300 20px/1 'Geist', sans-serif; transition: transform .6s cubic-bezier(.34,1.56,.64,1); }
+.mz--vidrio:hover { color: #76FFE9; }
+.mz--vidrio.mz--oscuro:hover { color: #4141FF; }
+.mz--vidrio:hover .mz__mas { transform: rotate(90deg); }
+
+/* ===== Panel de opciones ===== */
+.mz-panel { position: fixed; left: 16px; top: 94px; z-index: 70; width: 276px; max-height: calc(100vh - 170px); display: flex; flex-direction: column; border-radius: 18px; background: rgba(20,20,24,.86); box-shadow: inset 0 0 0 1px rgba(251,255,238,.1), 0 20px 50px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); color: #FBFFEE; font: 500 13px/1.35 'Geist', sans-serif; animation: mz-entra .35s cubic-bezier(.16,1,.3,1); }
+@keyframes mz-entra { from { opacity: 0; transform: translateX(-12px) scale(.98); } }
+.mz-panel__cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 14px 14px 12px 16px; border-bottom: 1px solid rgba(251,255,238,.08); }
+.mz-panel__titulo { margin: 0; font: 600 14px/1.2 'Geist', sans-serif; letter-spacing: -.01em; }
+.mz-panel__sub { margin: 3px 0 0; font-size: 11.5px; color: rgba(251,255,238,.45); }
+.mz-panel__cerrar { flex: none; width: 28px; height: 28px; border-radius: 9px; border: 0; background: rgba(251,255,238,.08); color: #FBFFEE; font: 500 16px/1 'Geist', sans-serif; cursor: pointer; transition: background .2s; }
+.mz-panel__cerrar:hover { background: rgba(251,255,238,.16); }
+.mz-panel__cuerpo { overflow: auto; padding: 6px 10px 10px; scrollbar-width: thin; scrollbar-color: rgba(251,255,238,.2) transparent; }
+.mz-panel__grupo { padding: 10px 0 8px; }
+.mz-panel__grupo + .mz-panel__grupo { border-top: 1px solid rgba(251,255,238,.06); }
+.mz-panel__lb { margin: 0 6px 6px; font: 600 10.5px/1 'Geist', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(251,255,238,.42); }
+.mz-panel__lista { display: flex; flex-direction: column; gap: 2px; }
+.mz-panel__lista button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 8px; border: 0; border-radius: 10px; background: transparent; color: rgba(251,255,238,.72); font: 500 13px 'Geist', sans-serif; text-align: left; cursor: pointer; transition: background .2s, color .2s; }
+.mz-panel__lista button:hover { background: rgba(251,255,238,.05); color: #FBFFEE; }
+.mz-panel__lista button.on { background: rgba(251,255,238,.09); color: #FBFFEE; }
+.mz-panel__nom { flex: 1; }
+.mz-panel__lista small { font-size: 10.5px; color: rgba(251,255,238,.38); white-space: nowrap; }
+.mz-panel__lista button.on small { color: #76FFE9; }
+.mz-panel__radio { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(251,255,238,.3); transition: box-shadow .25s cubic-bezier(.34,1.56,.64,1); }
+.mz-panel__lista button.on .mz-panel__radio { box-shadow: inset 0 0 0 4px #4141FF, inset 0 0 0 7px #FBFFEE; }
+.mz-panel__como { margin: 6px 8px 2px; font-size: 11.5px; line-height: 1.45; color: rgba(251,255,238,.5); }
+.mz-pildora { position: fixed; left: 16px; top: 94px; z-index: 70; display: flex; align-items: center; gap: 8px; max-width: 420px; padding: 9px 14px; border-radius: 999px; border: 0; background: rgba(20,20,24,.86); box-shadow: inset 0 0 0 1px rgba(251,255,238,.12), 0 10px 30px rgba(0,0,0,.4); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); color: #FBFFEE; font: 600 12.5px 'Geist', sans-serif; cursor: pointer; animation: mz-entra .3s cubic-bezier(.16,1,.3,1); }
+.mz-pildora small { font-weight: 500; color: rgba(251,255,238,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mz-pildora__ic { color: #4141FF; }
+
+/* 0 · gota que se estira (botones) */
+.mz--gota { border-radius: 999px; }
+.mz__gota { position: absolute; top: 0; height: 100%; z-index: -1; border-radius: 999px; background: #4141FF; transform-origin: 50% 50%; }
+.mz__tinta { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 18px; color: #FBFFEE; clip-path: inset(0 100% 0 0); pointer-events: none; }
+.mz--gota .mz__punto { position: static; transform: none !important; }
+.mz--gota .mz__tinta .mz__punto { background: #76FFE9; }
+.mz--gota.mz--linea .mz__gota { background: #FBFFEE; } .mz--gota.mz--linea .mz__tinta { color: #212126; }
+.mz--gota.mz--linea .mz__tinta .mz__punto { background: #4141FF; }
+.mz--gota.mz--oscuro .mz__gota { background: #4141FF; }
+
+/* ===== Menú estilo B.content ===== */
+.mz-menu { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(251,255,238,.06); box-shadow: inset 0 0 0 1px rgba(251,255,238,.1); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+.mz-menu a { position: relative; z-index: 2; height: 38px; display: grid; place-items: center; padding: 0 18px; border-radius: 999px; color: rgba(251,255,238,.62); font: 600 14px/1 'Geist', sans-serif; letter-spacing: -.01em; text-decoration: none; transition: color .3s cubic-bezier(.4,0,.2,1), transform .15s ease-out; }
+.mz-menu a:hover { color: #FBFFEE; }
+.mz-menu a.on { color: #FBFFEE; }
+.mz-menu a:active { transform: scale(.97); }
+.mz-menu__sobre { position: absolute; z-index: 0; top: 4px; left: 0; height: 38px; border-radius: 999px; pointer-events: none; background: rgba(251,255,238,.08); opacity: 0; transition: transform .3s cubic-bezier(.16,1,.3,1), width .3s cubic-bezier(.16,1,.3,1), opacity .2s; }
+.mz-menu__sobre.on { opacity: 1; }
+.mz-menu__agua { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.mz-menu--agua .mz-menu__agua { filter: url(#mz-goo); }
+.mz-menu__activa, .mz-menu__gotita { position: absolute; top: 4px; left: 0; height: 38px; border-radius: 999px; background: #FBFFEE; transform-origin: 50% 50%; }
+.mz-menu__gotita { opacity: 0; }
+.mz-menu--resorte .mz-menu__activa, .mz-menu--gota .mz-menu__activa { box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.mz-menu__tinta { position: absolute; inset: 0; z-index: 3; display: flex; gap: 2px; padding: 4px; pointer-events: none; }
+.mz-menu__tinta span { height: 38px; display: grid; place-items: center; padding: 0 18px; color: #212126; font: 600 14px/1 'Geist', sans-serif; letter-spacing: -.01em; }
+
+/* ===== Intro centrada con logos (de bungee) ===== */
+.or-intro2 { padding: 64px 0 120px; text-align: center; }
+.or-intro2__txt { max-width: 760px; margin: 0 auto; font: 500 48px/1.1 'Geist', sans-serif; letter-spacing: -.035em; color: #FBFFEE; }
+.or-intro2__cinta { margin-top: 64px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.or-intro2__cinta ul { display: flex; gap: 88px; width: max-content; list-style: none; margin: 0; padding: 0; }
+.or-intro2__cinta img { height: 26px; display: block; filter: brightness(0) invert(1) opacity(.5); }
+
+/* Panel: grupos plegables (uno abierto a la vez) */
+.mz-panel__grupo { padding: 2px 0; }
+.mz-panel__fila { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 6px; border: 0; border-radius: 10px; background: transparent; color: #FBFFEE; cursor: pointer; text-align: left; }
+.mz-panel__fila:hover { background: rgba(251,255,238,.05); }
+.mz-panel__fila .mz-panel__lb { margin: 0; width: 92px; flex: none; }
+.mz-panel__elegido { flex: 1; font: 500 12.5px 'Geist', sans-serif; color: #76FFE9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mz-panel__flecha { font-size: 10px; color: rgba(251,255,238,.45); transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.mz-panel__grupo.abierto .mz-panel__flecha { transform: rotate(180deg); }
+.mz-panel__abre { padding: 2px 0 8px; animation: mz-entra .3s cubic-bezier(.16,1,.3,1); }
+
+/* ===== Portada óvalo (dhnn) con TINGE ===== */
+.hr--tinge { --bg: #18181C; --line: rgba(251,255,238,.16); --yellow: #76FFE9; }
+@media (width >= 1024px) { .hr--tinge .hr__card { top: 88px; height: calc(100vh - 104px); margin: 0 16px; border-radius: 10px; } }
+.hr--tinge .hr__card { color: #FBFFEE; }
+.hr--tinge .hr__text { font-family: 'Geist', sans-serif; font-weight: 500; letter-spacing: -.045em; }
+.hr--tinge .hr__label { font-family: 'Geist Mono', monospace; color: #FBFFEE; }
+.hr--tinge .hr__aster { display: grid; place-items: center; color: rgba(251,255,238,.25); font-size: calc(var(--u) * 46); line-height: 1; }
+.hr--tinge .hr__arrow { background: #17171B; color: rgba(251,255,238,.5); }
+.hr--tinge .hr__play span { background: #FBFFEE; color: #212126; font-family: 'Geist', sans-serif; font-weight: 600; }
+.hr--corta { margin-top: 16px; }
+@media (width >= 1024px) { .hr--corta { height: 300vh; } }   /* 14-dic: más recorrido para que el círculo se abra despacio */
+
+/* Óvalo con el idioma de la página: velo crema (la pastilla del menú) y letras que se oscurecen donde pasa */
+.hr--tinge .hr__overlay { background: #17171B; opacity: .45; }
+.hr--tinge .hr__text > .js-intro { animation: none !important; }
+.hr--tinge .hr__text .js-intro > span { will-change: filter, opacity, transform; }
+.hr__tinta { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hr__tinta .hr__text--left { color: #76FFE9 !important; }
+.hr__tinta .hr__text--right { color: #FBFFEE !important; }
+.hr--tinge .hr__text .js-intro > span .or-palabra, .hr__tinta .hr__text .js-intro > span .or-palabra { display: inline-block; white-space: nowrap; }
+
+/* ===== Proyectos: de a dos, de a tres o mixta ===== */
+.or-obra__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+.or-obra__media:hover video { opacity: 1; }
+.or--tinge .or-obra__media img { filter: none; }
+.or-trabajos--tres { grid-template-columns: repeat(3, 1fr); gap: 56px 24px; }
+.or-trabajos--tres .or-obra__media { aspect-ratio: 4 / 5; }
+.or-trabajos--mixta { grid-template-columns: repeat(6, 1fr); gap: 56px 24px; }
+.or-trabajos--mixta .or-obra { grid-column: span 2; }
+.or-trabajos--mixta .or-obra--grande { grid-column: span 3; }
+.or-trabajos--mixta .or-obra:not(.or-obra--grande) .or-obra__media { aspect-ratio: 4 / 5; }
+.or-trabajos--tres .or-obra__top, .or-trabajos--mixta .or-obra:not(.or-obra--grande) .or-obra__top { flex-direction: column; align-items: flex-start; gap: 8px; }
+.or-trabajos--tres .or-obra__top h3, .or-trabajos--mixta .or-obra:not(.or-obra--grande) .or-obra__top h3 { font-size: 32px; }
+
+/* ===== Proyectos: mosaico con video (referencia COSKA) — filas justificadas, sin recortes ===== */
+.or-mosaico { display: flex; flex-direction: column; gap: 24px; margin-top: 70px; }
+.or-mosaico__fila { display: flex; gap: 24px; }
+.or-mosaico__item { position: relative; display: block; min-width: 0; overflow: hidden; border-radius: 10px; background: var(--n2); isolation: isolate; }
+.or-mosaico__item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+.or-mosaico__item:hover video { transform: scale(1.03); }
+.or-mosaico__item .or-obra__num { position: absolute; left: 16px; top: 16px; z-index: 1; }
+.or-mosaico__pill { position: absolute; left: 16px; bottom: 16px; z-index: 1; max-width: calc(100% - 32px); display: flex; flex-direction: column; gap: 3px; padding: 10px 16px; border-radius: 999px; background: rgba(251,255,238,.92); color: #212126; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: translateY(14px); opacity: 0; transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .3s; }
+.or-mosaico__pill b { font: 600 14px/1.1 'Geist', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.or-mosaico__pill em { font: 500 10.5px/1.2 'Geist Mono', monospace; font-style: normal; text-transform: uppercase; letter-spacing: .04em; color: rgba(33,33,38,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.or-mosaico__item:hover .or-mosaico__pill { transform: none; opacity: 1; }
+
+/* ===== Servicios en tarjetas apiladas (dhnn) con TINGE ===== */
+.tm--tinge { background: transparent; padding: 0 16px 16px; color: #FBFFEE; }
+.tm--tinge .tm__card { background: #17171B; border-radius: 10px; }
+.tm--tinge .tm__title { font-family: 'Geist', sans-serif; font-weight: 500; letter-spacing: -.045em; color: rgba(251,255,238,.55); }
+.tm--tinge .tm__label, .tm--tinge .tm__role, .tm__num { font-family: 'Geist Mono', monospace; color: rgba(251,255,238,.45); }
+.tm__num { margin: 0 0 calc(var(--u)*22); font-size: max(12 * var(--u), 10px); letter-spacing: .04em; }
+.tm--tinge .tm__item { background: #2A2A30; border-radius: 10px; box-shadow: calc(var(--u)*-12) 0 calc(var(--u)*32) rgba(0,0,0,.45); }
+.tm--tinge .tm__quote-title { font-family: 'Geist', sans-serif; font-weight: 500; letter-spacing: -.035em; font-size: calc(var(--u)*38); }
+.tm--tinge .tm__body { font-family: 'Geist', sans-serif; color: rgba(251,255,238,.72); line-height: 1.6; }
+.tm__incluye { list-style: none; margin: calc(var(--u)*22) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tm__incluye li { padding: 6px 10px; border-radius: 999px; background: rgba(251,255,238,.07); color: rgba(251,255,238,.8); font: 500 max(12 * var(--u), 11px) 'Geist', sans-serif; }
+.tm--tinge .tm__initials { background: #4141FF; color: #FBFFEE; font-size: 18px; }
+.tm--tinge .tm__name { font-family: 'Geist', sans-serif; }
+.tm--tinge .tm__cta { background: #17171B; }
+.tm--tinge .tm__cta-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tm__cta-aster { color: #76FFE9; font-size: calc(var(--u)*26); line-height: 1; width: auto !important; }
+.tm--tinge .tm__cta-title { font-family: 'Geist', sans-serif; font-weight: 600; letter-spacing: -.035em; }
+.tm--tinge .tm__cta-btn span { background: #76FFE9; color: #212126; font-family: 'Geist', sans-serif; font-weight: 600; }
+.tm--tinge .tm__cta-btn i { width: calc(var(--u)*49); height: calc(var(--u)*49); border-radius: 50%; background: #76FFE9; color: #212126; display: grid; place-items: center; font-style: normal; font-size: calc(var(--u)*22); transition: transform .4s cubic-bezier(.165,.84,.44,1); }
+.tm--tinge .tm__cta-btn:hover i { transform: rotate(-45deg); }
+.tm--tinge .tm__nav-btn { background: #FBFFEE; color: #212126; font-family: 'Geist', sans-serif; }
+
+/* Sin palabras solas al final de una línea (viudas): las líneas se reparten parejo */
+.or-intro2__txt { text-wrap: balance; }
+/* Pastilla de los proyectos con estilo neón: el degradado corre como el botón «Neón que corre»,
+   dominado por el azul del punto (#4141FF) con un toque de menta neón (#76FFE9) que pasa de vez en cuando. */
+.or-mosaico__pill {
+  background: linear-gradient(100deg, #4141FF 0%, #4141FF 30%, #5a7bff 45%, #76FFE9 55%, #5a7bff 65%, #4141FF 80%, #4141FF 100%) 0 0 / 300% 100%;
+  color: #FBFFEE;
+  box-shadow: 0 6px 24px rgba(65,65,255,.45), inset 0 0 0 1px rgba(118,255,233,.25);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  animation: mz-neon-pill 16s linear infinite;
+}
+.or-mosaico__pill em { color: rgba(251,255,238,.75); }
+@keyframes mz-neon-pill { to { background-position: 300% 0; } }
+@media (prefers-reduced-motion: reduce) { .or-mosaico__pill { animation: none; } }
+
+/* Servicios apilados: esquinas más redondeadas y el ícono B. (como el de B.content) */
+.tm--tinge .tm__card { border-radius: 28px; }
+.tm--tinge .tm__item { border-radius: 28px; }
+.tm--tinge .tm__nav-btn { border-radius: 999px; }
+.bb { display: inline-flex; align-items: center; flex: none; height: 44px; }
+.bb__b, .bb__n { display: grid; place-items: center; height: 44px; background: #1B2350; color: #8EA2FF; font: 700 17px/1 'Geist', sans-serif; letter-spacing: -.02em; }
+.bb__b { width: 44px; border-radius: 50%; position: relative; z-index: 1; }
+.bb__n { padding: 0 18px 0 16px; margin-left: -8px; border-radius: 999px; font-weight: 600; font-size: 18px; }
+/* el puente que une el círculo con la pastilla, como en B.content */
+.bb__n { -webkit-mask: radial-gradient(circle 10px at -2px 50%, transparent 98%, #000); mask: radial-gradient(circle 10px at -2px 50%, transparent 98%, #000); }
+
+
+/* Botones sueltos con el mismo estilo general (neón azul, Geist seminegrita) */
+.tm--tinge .tm__cta-btn span, .tm--tinge .tm__cta-btn i { background: var(--neon-azul) !important; color: #FBFFEE !important; animation: mz-neon 16s linear infinite; font-family: 'Geist', sans-serif; font-weight: 600; }
+.or--tinge .or-pie__contacto button { background: var(--neon-azul); color: #FBFFEE; animation: mz-neon 16s linear infinite; border-radius: 999px; font: 600 14px 'Geist', sans-serif; text-transform: uppercase; }
+.or--tinge .or-pie__contacto input { border-radius: 999px; padding: 0 20px; }
+@media (prefers-reduced-motion: reduce) { .mz--neon .mz__fondo, .tm--tinge .tm__cta-btn span, .tm--tinge .tm__cta-btn i, .or--tinge .or-pie__contacto button { animation: none !important; } }
+.tm--tinge .tm__cta-btn span { height: 46px !important; padding: 0 24px !important; border-radius: 999px; font-size: 14px !important; text-transform: uppercase; letter-spacing: -.005em; }
+.tm--tinge .tm__cta-btn i { width: 46px !important; height: 46px !important; font-size: 18px !important; }
+.or--tinge .or-pie__contacto button .or-btn__punto { display: none; }
+
+/* «BETTER ___.»: palabras apiladas en una sola celda; el ancho lo pone el código para que el punto siga a la palabra */
+.mz-rota { display: inline-grid; justify-items: start; white-space: nowrap; }
+.mz-rota > span { grid-area: 1 / 1; will-change: transform, filter, opacity; }
+
+/* Portada: la fila de abajo (frase + botones) sube para quedar fuera de la franja de desenfoque (20vh),
+   y la frase corta se lee como lema: más grande y en crema */
+.or--tinge .or-hero__card { padding-bottom: max(32px, 15vh); }
+.or--tinge .or-hero__txt { font: 500 24px/1.25 'Geist', sans-serif; letter-spacing: -.01em; color: var(--crema, #FBFFEE); max-width: none; margin: 0; }
+
+/* Segunda sección (14-dic): brillo por dentro de las letras, el mismo de «Contenido y campañas listas para pautar.»
+   en el artefacto de B.content (.pw-grad): crema con un destello azul claro (#b9caff → #7f9fff → #b9caff) que pasa
+   de lado a lado en 14 s (lento, un detalle), lineal y sin parar. Aquí el degradado va fijo a la pantalla para que sea uno solo a lo
+   largo de todas las palabras (cada palabra es su propia caja por la animación de entrada). */
+@keyframes hr-brillo { from { background-position: 0 0; } to { background-position: -2200px 0; } }
+.hr--tinge .hr__stage .hr__text .or-palabra { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; background-size: 2200px 100%; background-repeat: repeat-x; background-attachment: fixed; animation: hr-brillo 14s linear infinite; padding-bottom: .06em; }
+.hr--tinge .hr__stage .hr__text--left .or-palabra { background-image: linear-gradient(90deg, #FBFFEE 0%, #FBFFEE 36%, #b9caff 44%, #7f9fff 50%, #b9caff 56%, #FBFFEE 64%, #FBFFEE 100%); }
+.hr--tinge .hr__stage .hr__text--right .or-palabra { background-image: linear-gradient(90deg, #76FFE9 0%, #76FFE9 36%, #b9caff 44%, #7f9fff 50%, #b9caff 56%, #76FFE9 64%, #76FFE9 100%); }
+@media (prefers-reduced-motion: reduce) { .hr--tinge .hr__stage .hr__text .or-palabra { animation: none; } }
+/* Curvas de los lados acomodadas al círculo: cápsulas que vienen de cada borde y terminan con la punta
+   redonda un poco dentro del círculo (como en dhnn con el óvalo); alto = 77 % del diámetro */
+@media (width >= 1024px) {
+  .hr--tinge .hr__cap { top: calc(50% - var(--r0, 240px) * .77); height: calc(var(--r0, 240px) * 1.54); }
+  .hr--tinge .hr__cap--left { right: calc(50% + var(--r0, 240px) * .85); }
+  .hr--tinge .hr__cap--right { left: calc(50% + var(--r0, 240px) * .85); }
+  .hr--tinge .hr__label--since { top: calc(50% - var(--r0, 240px) * .77 - 30px); right: auto; left: 4.2%; }
+  .hr--tinge .hr__label--towards { top: calc(50% + var(--r0, 240px) * .77 + 16px); right: 4.2%; }
+}
+/* Ondas que salen del círculo al abrirse (detrás del video, que las tapa por dentro) */
+.hr__ondas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Cinta «BETTER …» (14-dic): en Klein como «BETTER BUSINESS.» de la portada. La primera frase va llena en crema,
+   «BETTER BUSINESS.» en contorno, y entre frase y frase el punto azul de TINGE en vez del asterisco. */
+.or--tinge .or-cinta { height: 168px; border-top: 1px solid rgba(251,255,238,.08); border-bottom: 1px solid rgba(251,255,238,.08); margin: 32px 0 0; }
+.or--tinge .or-cinta ul { gap: 0; }
+.mz-cinta__item { gap: 0 !important; font: 800 92px/1 'Klein Condensed', 'Archivo', sans-serif !important; letter-spacing: .005em !important; text-transform: uppercase; color: #FBFFEE !important; }
+.mz-cinta__b { margin-left: .28em; color: transparent; -webkit-text-stroke: 1.5px rgba(251,255,238,.55); }
+.mz-cinta__punto { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #4141FF; margin: 0 56px; box-shadow: 0 0 14px rgba(65,65,255,.5); }
+/* Logos de clientes en crema, mismo peso visual */
+.or-intro2__cinta ul { align-items: center; }
+.or-intro2__cinta img.or-logo--warner { height: 46px; }
+.or-intro2__cinta img.or-logo--hbomax { height: 40px; }
+.or-intro2__cinta img.or-logo--bimbo { height: 34px; }
+.or-intro2__cinta img { filter: brightness(0) invert(1) opacity(.6); }
+.or-intro2__cinta img.or-logo--kiehls { height: 40px; }
+.or-intro2__cinta img.or-logo--marvel { height: 30px; }
+.or-intro2__cinta img.or-logo--skydance { height: 34px; }
+.or-intro2__cinta img.or-logo--disney { height: 40px; }
+.or-intro2__cinta img.or-logo--oreo { height: 38px; }
+
+/* Frase de la intro con el mismo brillo por dentro de las letras que la 2.ª sección (B.content, 14 s) */
+.or--tinge .or-intro2__txt .or-palabra { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; background-size: 2200px 100%; background-repeat: repeat-x; background-attachment: fixed; animation: hr-brillo 14s linear infinite; padding-bottom: .06em;
+  background-image: linear-gradient(90deg, #FBFFEE 0%, #FBFFEE 36%, #b9caff 44%, #7f9fff 50%, #b9caff 56%, #FBFFEE 64%, #FBFFEE 100%); }
+@media (prefers-reduced-motion: reduce) { .or--tinge .or-intro2__txt .or-palabra { animation: none; } }
+
+/* ── Servicios (14-dic): mismo lenguaje que lo ya definido ─────────────────────────────── */
+/* Fondo: el carbón oscuro de la sección del círculo */
+.tm--tinge .tm__card { background: #18181C; }
+/* Título: primera frase en crema, segunda en gris, las dos con el brillo interno (B.content, 14 s).
+   Franja más angosta que en las frases anchas, porque el título es estrecho y si no se tiñe entero. */
+.tm--tinge .tm__title .tm__t1, .tm--tinge .tm__title .tm__t2 { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; background-size: 2200px 100%; background-repeat: repeat-x; background-attachment: fixed; animation: hr-brillo 14s linear infinite; }
+.tm--tinge .tm__title .tm__t1 { background-image: linear-gradient(90deg, #FBFFEE 0%, #FBFFEE 45%, #b9caff 48%, #7f9fff 50%, #b9caff 52%, #FBFFEE 55%, #FBFFEE 100%); }
+.tm--tinge .tm__title .tm__t2 { background-image: linear-gradient(90deg, #8d8e88 0%, #8d8e88 45%, #9aa8e6 48%, #7f9fff 50%, #9aa8e6 52%, #8d8e88 55%, #8d8e88 100%); }
+/* Tarjetas: borde fino, un leve degradado y los anillos del punto de TINGE en la esquina vacía */
+.tm--tinge .tm__item--serv { background: linear-gradient(160deg, #26262C 0%, #1E1E23 100%); border: 1px solid rgba(251,255,238,.07); overflow: hidden; isolation: isolate; transition: border-color .5s; }
+.tm--tinge .tm__item--serv > * { position: relative; z-index: 1; }
+@property --onda { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes tm-onda { to { --onda: 34px; } }
+.tm__anillos { position: absolute !important; z-index: 0 !important; right: -1px; bottom: -1px; width: 78%; aspect-ratio: 1; pointer-events: none;
+  background: repeating-radial-gradient(circle at 100% 100%, transparent 0 calc(var(--onda) + 30px), rgba(251,255,238,.07) calc(var(--onda) + 30px) calc(var(--onda) + 31.5px), transparent calc(var(--onda) + 31.5px) calc(var(--onda) + 34px));
+  -webkit-mask: radial-gradient(circle at 100% 100%, #000 15%, transparent 72%); mask: radial-gradient(circle at 100% 100%, #000 15%, transparent 72%);
+  animation: tm-onda 6s linear infinite; animation-play-state: paused; transition: opacity .5s; }
+/* Al pasar el cursor: los anillos se encienden en azul y corren hacia afuera; el borde toma el neón */
+.tm--tinge .tm__item--serv::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--neon-azul); animation: mz-neon 16s linear infinite; opacity: 0; transition: opacity .5s; pointer-events: none; z-index: 2;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tm--tinge .tm__item--serv:hover::after { opacity: 1; }
+.tm--tinge .tm__item--serv:hover .tm__anillos { animation-play-state: running; background: repeating-radial-gradient(circle at 100% 100%, transparent 0 calc(var(--onda) + 30px), color-mix(in srgb, var(--ac, #4141FF) 45%, transparent) calc(var(--onda) + 30px) calc(var(--onda) + 31.5px), transparent calc(var(--onda) + 31.5px) calc(var(--onda) + 34px)); }
+/* Flechas con el estilo general de neón: anterior con borde, siguiente llena */
+.tm--tinge .tm__nav-btn { position: relative; background: transparent; color: #FBFFEE; font: 500 20px/1 'Geist', sans-serif; overflow: hidden; isolation: isolate; transition: transform .2s; }
+.tm--tinge .tm__nav-btn span { position: relative; z-index: 1; }
+.tm--tinge .tm__nav-btn::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--neon-azul); animation: mz-neon 16s linear infinite; z-index: 0; }
+.tm--tinge .tm__nav-btn--neon { box-shadow: 0 6px 22px rgba(65,65,255,.35); }
+.tm--tinge .tm__nav-btn--linea::before { padding: 1.5px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.tm--tinge .tm__nav-btn:active { transform: scale(.95); }
+.tm--tinge .tm__nav-btn:disabled, .tm--tinge .tm__nav-btn[aria-disabled="true"] { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .tm__anillos, .tm--tinge .tm__item--serv::after, .tm--tinge .tm__nav-btn::before, .tm--tinge .tm__title span { animation: none !important; } }
+/* Distintivo B. con el diseño de Yiss (artefacto B.content, .bt-tag): círculo «B.» + cuello fino + pastilla con el
+   producto; versión oscura = el color al 20 % sobre negro y el texto en el color. Medidas en --s como allá. */
+.tm--tinge .bt-tag { display: inline-flex; align-items: center; --s: .52; color: var(--ac); flex: none; }
+.tm--tinge .bt-c { width: calc(88px * var(--s)); height: calc(88px * var(--s)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+.tm--tinge .bt-c b { font: 800 calc(38px * var(--s))/1 'Geist', sans-serif; letter-spacing: -.04em; padding-left: calc(3px * var(--s)); }
+.tm--tinge .bt-n { width: calc(13px * var(--s)); height: calc(26px * var(--s)); margin: 0 -1px; flex: none; }
+.tm--tinge .bt-p { height: calc(88px * var(--s)); border-radius: 100px; display: flex; align-items: center; justify-content: center; padding: 0 calc(34px * var(--s)); flex: none; }
+.tm--tinge .bt-p span { font: 600 calc(44px * var(--s))/1 'Geist', sans-serif; letter-spacing: -.035em; transform: translate(.02em, -.07em); }
+.tm--tinge .bt-tag.bt-dark .bt-c, .tm--tinge .bt-tag.bt-dark .bt-n, .tm--tinge .bt-tag.bt-dark .bt-p { background: color-mix(in srgb, var(--ac) 20%, #0b0b0d); }
+/* Cada tarjeta lleva el color de su producto: distintivo B. y anillos al pasar el cursor */
+.tm--tinge .tm__item--serv { --ac: #4d7dff; }
+
+/* Capacidades (14-dic): problema → lo que hacemos, con el color del territorio del Plan */
+.tm--tinge .tm__lema { display: block; margin-top: 6px; color: var(--ac); font-size: .62em; letter-spacing: -.02em; }
+.tm__etq { margin: calc(var(--u)*26) 0 6px; font: 500 max(11 * var(--u), 10px)/1 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(251,255,238,.38); }
+.tm__problema { margin: 0; font: 400 max(16 * var(--u), 13px)/1.45 'Geist', sans-serif; color: rgba(251,255,238,.55); }
+.tm__solucion { margin: 0; font: 500 max(18 * var(--u), 14px)/1.4 'Geist', sans-serif; letter-spacing: -.01em; color: #FBFFEE; }
+.tm--tinge .tm__pie { display: flex; flex-direction: column; gap: 14px; }
+.tm__productos { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.tm--tinge .tm__productos .bt-tag { --s: .36; }
+.tm__casos { margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.tm--tinge .tm__casos .tm__name { font-size: max(13 * var(--u), 12px); }
+/* Pie (14-dic): termina en la línea legal, sin palabra ni logo grande */
+/* Lema del pie «Better ___.»: la palabra que rota va en crema (sin el gris de la portada) */
+.or--tinge .or-pie__lema .mz-rota { color: inherit; }
+/* Pie (14-dic): logo más grande y «Better ___.» grande, para que la columna izquierda tenga peso */
+.or--tinge .or-pie__logo { display: inline-block; }
+.or--tinge .or-pie__logo img { height: 58px; width: auto; display: block; }
+.or--tinge .or-pie__lema { font: 500 56px/1 'Geist', sans-serif; letter-spacing: -.045em; margin: 40px 0 18px; }
+.or--tinge .or-pie__chico { font-size: 15px; max-width: none; }
+/* Pie (14-dic, ajuste): logo y «Better ___.» un poco más pequeños */
+.or--tinge .or-pie__logo img { height: 42px; }
+.or--tinge .or-pie__lema { font-size: 40px; margin: 30px 0 14px; letter-spacing: -.04em; }
+/* El formulario de Ideas no cambia el acomodo del pie */
+.or-pie__contacto form { display: contents; }
+
+/* Barra en celular (14-dic): menú y «Hablemos» no caben juntos en 390 px. Se queda el menú compacto y el contacto
+   vive en el pie y en el cierre de cada página. */
+@media (max-width: 640px) {
+  .or-nav .or-nav__der { display: none; }
+  .or-nav .mz-menu a { padding: 0 11px; font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .or-pie__paneles { grid-template-columns: minmax(0,1fr); }
+  .or-pie__panel { height: 220px; min-width: 0; }
+  .or-pie__panel + .or-pie__panel { border-left: 0; border-top: 1px solid var(--n2); }
+  .or-pie__panel h3 { font-size: 56px; }
+}
+@media (max-width: 760px) {
+  .or-pie__cols { grid-template-columns: 1fr 1fr; gap: 32px 24px; width: 100%; min-width: 0; }
+  .or-pie__cols > div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .or-pie__main { grid-template-columns: minmax(0,1fr); padding: 48px 20px; }
+  .or-pie__legal { padding: 0 20px; gap: 12px; }
+}
+@media (max-width: 640px) { .or-nav .mz-menu__tinta span { padding: 0 11px; font-size: 13px; } }
+
+/* Sin resplandor externo en los botones (Jonathan, 14-dic: «ese resplandor externo que no tenemos»).
+   Se conserva el relleno y el borde interno. */
+.mz--neon, .tm--tinge .tm__nav-btn--neon { box-shadow: none; }
+.or-mosaico__pill { box-shadow: inset 0 0 0 1px rgba(118,255,233,.25); }

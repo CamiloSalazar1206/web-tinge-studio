@@ -1,0 +1,4 @@
+* { box-sizing: border-box; margin: 0; }
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+body { background: #212126; color: #f2f2f2; font-family: 'Geist', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }

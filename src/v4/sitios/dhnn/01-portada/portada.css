@@ -1,0 +1,87 @@
+/* Portada estilo dhnn. Medidas en --u: una "unidad de diseño" que escala con la
+   pantalla (su diseño se hizo a 1680 × 1058; 1 u = 1 px a ese tamaño). */
+.hr { --bg: #2b2828; --line: #494949; --yellow: #fcee21; position: relative; background: var(--bg); }
+@media (width >= 1024px) { .hr { --u: min(.05952vw, .09452vh); height: 300vh; } }
+@media (width <= 1023px) { .hr { --u: min(.25641vw, 1.6px); } }
+
+.hr__card { background: var(--bg); color: #fff; position: relative; overflow: clip; }
+@media (width >= 1024px) { .hr__card { border-radius: calc(var(--u) * 64); height: calc(100vh - 20px); margin: 0 10px; position: sticky; top: 10px; } }
+@media (width <= 1023px) { .hr__card { min-height: max(100svh, 830 * var(--u)); padding: calc(var(--u)*160) calc(50% - var(--u)*171) calc(var(--u)*130); display: flex; flex-direction: column; } }
+
+@media (width >= 1024px) { .hr__reel { position: absolute; inset: 0; clip-path: inset(calc(50% - var(--u)*266.5) calc(50% - var(--u)*442) round calc(var(--u)*266.5)); } }
+@media (width <= 1023px) { .hr__reel { height: calc(var(--u)*233); margin: calc(var(--u)*24) 0; border-radius: calc(var(--u)*200); order: 2; position: relative; overflow: hidden; z-index: 1; } }
+.hr__reel-inner { position: absolute; inset: 0; background: #000; animation: hr-in-clip 1.1s cubic-bezier(.65,0,.35,1) both; }
+.hr__reel-inner img, .hr__reel-inner video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.hr__overlay { position: absolute; inset: 0; background: #000; opacity: .3; pointer-events: none; }
+
+@media (width >= 1024px) { .hr__stage { position: absolute; left: 0; top: 50%; width: 100%; height: calc(var(--u)*1058); transform: translateY(-50%); pointer-events: none; } }
+@media (width <= 1023px) { .hr__stage, .hr__layer { display: contents; } }
+.hr__layer > *, .hr__stage > *, .hr__h1 > * { position: absolute; }
+@media (width >= 1024px) { .hr__layer { inset: 0; } }
+.hr__layer--caps { opacity: .45; }
+
+.hr__pill { left: calc(50% - var(--u)*442); top: calc(50% - var(--u)*266.5); width: calc(var(--u)*884); height: calc(var(--u)*533); visibility: hidden; }
+@media (width <= 1023px) { .hr__pill { display: none; } }
+
+/* Las dos "C" de línea que abrazan la pastilla */
+.hr__cap { border: max(1px, 2.3 * var(--u)) solid var(--line); top: calc(var(--u)*334); height: calc(var(--u)*409); }
+.hr__cap--left { right: calc(50% + var(--u)*374.5); width: 100vw; border-left: 0; border-radius: 0 999px 999px 0; }
+.hr__cap--right { left: calc(50% + var(--u)*374.5); width: 100vw; border-right: 0; border-radius: 999px 0 0 999px; }
+@media (width >= 1024px) {
+  .hr__cap--left { animation: hr-in-cap-left .9s cubic-bezier(.33,1,.68,1) .5s both; }
+  .hr__cap--right { animation: hr-in-cap-right .9s cubic-bezier(.33,1,.68,1) .5s both; }
+}
+@media (width <= 1023px) { .hr__cap { display: none; } }
+
+.hr__h1 { display: contents; font-weight: 500; }
+.hr__text { display: block; font-family: 'Helvetica Neue', 'Inter Tight', Arial, sans-serif; letter-spacing: calc(-.05em + var(--u, 1px) * .5); line-height: 1.1; }
+.hr__text span { display: block; }
+.hr__text--right { color: var(--yellow); }
+@media (width >= 1024px) {
+  .hr__text span { white-space: nowrap; }
+  .hr__text--left { left: 2.97619%; top: calc(var(--u)*413); font-size: calc(var(--u)*75.404 - 3px); }
+  .hr__text--right { right: calc(3.86905vw - 10px); top: calc(var(--u)*430); font-size: calc(var(--u)*76.424 - 3px); }
+}
+@media (width <= 1023px) {
+  .hr__text { position: relative; z-index: 1; font-size: calc(var(--u)*32 - 3px); }
+  .hr__text--left { order: 1; } .hr__text--right { order: 3; }
+}
+.hr__text--left > .js-intro { display: block; animation: hr-in-left 1.1s cubic-bezier(.16,1,.3,1) .2s both; }
+.hr__text--right > .js-intro { display: block; animation: hr-in-right 1.1s cubic-bezier(.16,1,.3,1) .2s both; }
+
+.hr__label { text-transform: uppercase; white-space: nowrap; opacity: .4; line-height: 1.03; font-family: ui-monospace, Menlo, monospace; animation: hr-in-fade .6s cubic-bezier(.33,1,.68,1) .5s both; }
+@media (width >= 1024px) {
+  .hr__label { font-size: calc(var(--u)*13); }
+  .hr__label--since { top: calc(var(--u)*303); right: 90.8929%; }
+  .hr__label--towards { top: calc(var(--u)*765); right: 2.20238%; }
+}
+@media (width <= 1023px) { .hr__label { display: none; } }
+
+@media (width >= 1024px) {
+  .hr__star { top: calc(var(--u)*800); width: calc(var(--u)*47.43); height: calc(var(--u)*47.43); }
+  .hr__star--left { left: 11.4286%; animation: hr-in-rise .7s cubic-bezier(.33,1,.68,1) 1.38s both; }
+  .hr__star--right { left: 93.631%; animation: hr-in-rise .7s cubic-bezier(.33,1,.68,1) 1.46s both; }
+  .hr__arrow { left: calc(50% - var(--u)*28); top: calc(var(--u)*876); width: calc(var(--u)*56); height: calc(var(--u)*118); border-radius: 999px; background: #191718; color: #5d5d5d; display: grid; place-items: center; font-size: calc(var(--u)*28); animation: hr-in-rise .7s cubic-bezier(.33,1,.68,1) 1.3s both; }
+}
+@media (width <= 1023px) { .hr__star, .hr__arrow { display: none; } }
+
+/* Botón «Ver reel»: en dhnn cubre toda la tarjeta y se activa al 85 % */
+.hr__play { display: none; }
+@media (width >= 1024px) {
+  .hr__play { display: grid; place-items: center; position: absolute; inset: 0; z-index: 3; background: none; border: 0; padding: 0; pointer-events: none; cursor: pointer; opacity: 0; }
+  .hr__play span { width: 110px; height: 110px; border-radius: 50%; background: #fff; color: #111; display: grid; place-items: center; font: 500 13px/1 'Helvetica Neue', Arial, sans-serif; }
+  .hr__play.is-active { pointer-events: auto; }
+}
+
+/* Guías del laboratorio: muestran la pastilla invisible y la caja de diseño */
+body.lab-guias .hr__pill { visibility: visible; outline: 1px dashed #ff4d4d; border-radius: 999px; }
+body.lab-guias .hr__stage { outline: 1px dashed #3d7bff; }
+
+@keyframes hr-in-clip { from { clip-path: inset(46% 50% round 999px); } to { clip-path: inset(0); } }
+@keyframes hr-in-fade { from { opacity: 0; } }
+@keyframes hr-in-cap-left { from { opacity: 0; translate: 25vw; } }
+@keyframes hr-in-cap-right { from { opacity: 0; translate: -25vw; } }
+@keyframes hr-in-left { from { translate: -100vw; } }
+@keyframes hr-in-right { from { translate: 100vw; } }
+@keyframes hr-in-rise { from { opacity: 0; translate: 0 20px; } }
+@media (prefers-reduced-motion: reduce) { .hr * { animation: none !important; } }

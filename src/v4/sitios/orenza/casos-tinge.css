@@ -1,0 +1,271 @@
+/* Páginas de Proyectos y de cada caso (14-dic). Misma estética que la versión final:
+   carbón, Klein en los títulos grandes, Geist en el texto, Geist Mono en etiquetas, colores del Plan por capacidad. */
+.cs { padding: 104px 16px 16px; color: #FBFFEE; }
+.cs-cab { background: #18181C; border-radius: 28px; padding: 40px 48px 48px; }
+.cs-cab__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 96px; }
+.cs-titulo { font: 800 clamp(80px, 11vw, 184px)/.84 'Klein Condensed', 'Archivo', sans-serif; letter-spacing: 0; margin: 0; text-transform: uppercase; }
+.cs-titulo .or-palabra { will-change: auto; }
+.cs-bajada { margin: 28px 0 0; max-width: 640px; font: 500 24px/1.3 'Geist', sans-serif; letter-spacing: -.015em; color: rgba(251,255,238,.72); text-wrap: balance; }
+.cs-volver { text-decoration: none; transition: color .3s; }
+.cs-volver:hover { color: #FBFFEE; }
+
+/* Filtros por capacidad */
+.cs-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 24px; padding: 0 4px; }
+.cs-filtros button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(251,255,238,.1); background: transparent; color: rgba(251,255,238,.75); font: 500 14px 'Geist', sans-serif; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.cs-filtros button i { width: 8px; height: 8px; border-radius: 50%; background: var(--ac); }
+.cs-filtros button em { font: 500 11px 'Geist Mono', monospace; font-style: normal; color: rgba(251,255,238,.4); }
+.cs-filtros button:hover { border-color: rgba(251,255,238,.3); color: #FBFFEE; }
+.cs-filtros button.on { background: #FBFFEE; color: #212126; border-color: #FBFFEE; }
+.cs-filtros button.on em { color: rgba(33,33,38,.5); }
+
+/* Tarjetas de caso */
+.cs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.cs-card { display: block; text-decoration: none; color: inherit; background: #18181C; border-radius: 28px; overflow: hidden; border: 1px solid rgba(251,255,238,.06); transition: border-color .5s; }
+.cs-card:hover { border-color: rgba(251,255,238,.18); }
+.cs-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0f0f12; }
+.cs-card__media video, .cs-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+.cs-card:hover .cs-card__media video, .cs-card:hover .cs-card__media img { transform: scale(1.04); }
+.cs-card__ver { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--neon-azul, #4141FF); color: #FBFFEE; font: 600 13px 'Geist', sans-serif; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .5s cubic-bezier(.16,1,.3,1); box-shadow: 0 6px 22px rgba(65,65,255,.35); }
+.cs-card:hover .cs-card__ver { opacity: 1; transform: none; }
+.cs-card__info { padding: 22px 26px 28px; }
+.cs-card__fila { display: flex; justify-content: space-between; align-items: center; margin: 0 0 14px; color: rgba(251,255,238,.4); font-size: 12px; }
+.cs-card__cliente { margin: 0; font: 500 30px/1.05 'Geist', sans-serif; letter-spacing: -.035em; }
+.cs-card__meta { margin: 8px 0 0; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: rgba(251,255,238,.45); }
+.cs-card__reto { margin: 16px 0 0; max-width: 520px; font: 400 16px/1.45 'Geist', sans-serif; color: rgba(251,255,238,.68); }
+.cs-puntos { display: inline-flex; gap: 6px; }
+.cs-puntos i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+
+/* Cierre */
+.cs-cierre { margin-top: 16px; background: #18181C; border-radius: 28px; padding: 64px 48px; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+.cs-cierre__txt { margin: 0; max-width: 620px; font: 500 40px/1.05 'Geist', sans-serif; letter-spacing: -.04em; }
+
+/* ── Caso ── */
+.cs-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 72px 0 0; padding-top: 24px; border-top: 1px solid rgba(251,255,238,.1); }
+.cs-datos dt { font: 500 11px 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(251,255,238,.4); margin-bottom: 10px; }
+.cs-datos dd { margin: 0; font: 500 16px/1.35 'Geist', sans-serif; }
+.cs-caps { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-cap { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; color: var(--ac); background: color-mix(in srgb, var(--ac) 16%, #0b0b0d); }
+.cs-cap i { width: 7px; height: 7px; border-radius: 50%; background: var(--ac); }
+
+/* El punto que se abre */
+.cs-apertura { height: 220vh; margin-top: 16px; }
+.cs-apertura__fija { position: sticky; top: 88px; height: calc(100vh - 104px); border-radius: 28px; overflow: hidden; background: #18181C; }
+.cs-apertura__medio { position: absolute; inset: 0; }
+.cs-apertura__medio video, .cs-apertura__medio img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Relato numerado */
+.cs-relato { margin-top: 16px; background: #18181C; border-radius: 28px; padding: 24px 48px; }
+.cs-sec { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 48px 0; border-bottom: 1px solid rgba(251,255,238,.08); }
+.cs-sec:last-child { border-bottom: 0; }
+.cs-sec__num { margin: 6px 0 0; font-size: 13px; color: rgba(251,255,238,.4); }
+.cs-sec__titulo { margin: 0 0 20px; font: 500 15px 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(251,255,238,.55); display: flex; align-items: center; gap: 14px; }
+.cs-nota { font: 500 11px 'Geist Mono', monospace; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; color: #FFAD44; background: rgba(255,173,68,.12); text-transform: none; }
+.cs-frase { margin: 0; max-width: 880px; font: 500 40px/1.12 'Geist', sans-serif; letter-spacing: -.035em; color: rgba(251,255,238,.6); text-wrap: balance; }
+.cs-frase--crema { color: #FBFFEE; }
+.cs-pasos { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-pasos li { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: rgba(251,255,238,.06); font: 500 14px 'Geist', sans-serif; }
+.cs-pasos li span { font-size: 11px; color: rgba(251,255,238,.4); }
+.cs-cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.cs-cifras div { display: flex; flex-direction: column; gap: 10px; }
+.cs-cifras b { font: 800 88px/.9 'Klein Condensed', 'Archivo', sans-serif; }
+.cs-cifras span { font: 400 14px/1.35 'Geist', sans-serif; color: rgba(251,255,238,.6); }
+
+/* Galería: resumen fijo + piezas */
+.cs-galeria { margin-top: 16px; display: grid; grid-template-columns: minmax(280px, 30%) 1fr; gap: 16px; align-items: start; }
+.cs-galeria__fija { position: sticky; top: 104px; background: #18181C; border-radius: 28px; padding: 32px; }
+.cs-galeria__cliente { margin: 14px 0 0; font: 500 32px/1.05 'Geist', sans-serif; letter-spacing: -.035em; }
+.cs-galeria__txt { margin: 16px 0 0; font: 400 15px/1.5 'Geist', sans-serif; color: rgba(251,255,238,.65); }
+.cs-galeria__lista { list-style: none; margin: 24px 0; padding: 0; border-top: 1px solid rgba(251,255,238,.08); }
+.cs-galeria__lista li { padding: 12px 0; border-bottom: 1px solid rgba(251,255,238,.08); font: 500 14px 'Geist', sans-serif; color: rgba(251,255,238,.85); }
+.cs-galeria__piezas { display: flex; flex-direction: column; gap: 16px; }
+.cs-pieza { margin: 0; border-radius: 28px; overflow: hidden; background: #0f0f12; }
+.cs-pieza video, .cs-pieza img { width: 100%; height: auto; display: block; }
+.cs-pares { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+/* Citas */
+.cs-citas { margin-top: 16px; background: #18181C; border-radius: 28px; padding: 48px; display: grid; gap: 40px; }
+.cs-citas blockquote { margin: 0; max-width: 980px; }
+.cs-citas blockquote p { margin: 0; font: 500 30px/1.25 'Geist', sans-serif; letter-spacing: -.025em; }
+.cs-citas blockquote footer { margin-top: 16px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: rgba(251,255,238,.45); }
+
+/* Más casos */
+.cs-mas { margin-top: 16px; }
+.cs-mas__cab { display: flex; justify-content: space-between; align-items: center; padding: 32px 8px 16px; }
+.cs-mas__cab .cs-sec__titulo { margin: 0; }
+
+@media (max-width: 900px) {
+  .cs-grid, .cs-datos, .cs-cifras, .cs-galeria { grid-template-columns: 1fr; }
+  .cs-sec { grid-template-columns: 1fr; gap: 12px; }
+  .cs-galeria__fija { position: static; }
+  .cs-cierre { flex-direction: column; align-items: flex-start; }
+}
+
+/* Portada del caso (14-dic): la pieza ocupa la primera pantalla; texto encima con un velo para que se lea */
+.cs--caso { padding-top: 88px; }
+.cs-portada { position: relative; height: calc(100vh - 104px); min-height: 620px; border-radius: 28px; overflow: hidden; background: #0f0f12; display: flex; flex-direction: column; justify-content: space-between; padding: 32px 40px max(36px, 15vh); }   /* abajo deja la franja de desenfoque */
+.cs-portada__medio { position: absolute; inset: 0; }
+.cs-portada__medio video, .cs-portada__medio img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-portada__velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,15,18,.55) 0%, rgba(15,15,18,0) 22%, rgba(15,15,18,0) 40%, rgba(15,15,18,.86) 82%, rgba(15,15,18,.94) 100%); pointer-events: none; }
+.cs-portada__top, .cs-portada__pie { position: relative; z-index: 1; }
+.cs-portada__top { display: flex; justify-content: space-between; align-items: center; }
+.cs-portada__top .cs-volver { color: rgba(251,255,238,.8); }
+.cs-portada .cs-titulo { font-size: clamp(64px, 8.5vw, 150px); }
+.cs-portada .cs-bajada { margin-top: 16px; color: rgba(251,255,238,.82); font-size: 22px; }
+.cs-portada .cs-datos { margin-top: 32px; padding-top: 18px; border-top-color: rgba(251,255,238,.16); }
+.cs-portada__velo { background: linear-gradient(180deg, rgba(15,15,18,.55) 0%, rgba(15,15,18,0) 20%, rgba(15,15,18,0) 34%, rgba(15,15,18,.88) 74%, rgba(15,15,18,.95) 100%); }
+
+/* ── Caso v2 (14-dic): diseño de bungee /projects/lunar ──────────────────────────────────────────
+   Columna izquierda fija con el nombre, la descripción y los datos en filas con línea; piezas a la derecha. */
+.cs-lunar { display: grid; grid-template-columns: minmax(320px, 31%) 1fr; gap: 16px; align-items: start; }
+.cs-lunar__fija { position: sticky; top: 88px; background: #18181C; border-radius: 28px; padding: 28px 30px 32px; min-height: calc(100vh - 104px); display: flex; flex-direction: column; }
+.cs-lunar__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.cs-lunar__titulo { margin: 0; font: 800 clamp(56px, 5.6vw, 96px)/.86 'Klein Condensed', 'Archivo', sans-serif; text-transform: uppercase; }
+.cs-lunar__titulo .or-palabra { will-change: auto; }
+.cs-lunar__desc { margin: 22px 0 0; font: 400 15px/1.55 'Geist', sans-serif; color: rgba(251,255,238,.68); }
+.cs-lunar__desc b { color: #FBFFEE; font-weight: 500; }
+.cs-lunar__datos { margin: auto 0 0; padding-top: 32px; }
+.cs-lunar__datos div { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(251,255,238,.1); }
+.cs-lunar__datos dt { font: 500 11px 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(251,255,238,.45); padding-top: 3px; }
+.cs-lunar__datos dd { margin: 0; text-align: right; font: 500 14px/1.35 'Geist', sans-serif; }
+.cs-lunar__datos .cs-caps { justify-content: flex-end; }
+.cs-lunar__piezas { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cs-pieza--primera { height: calc(100vh - 104px); }
+.cs-pieza--primera video, .cs-pieza--primera img { height: 100%; object-fit: cover; }
+.cs-relato2 { background: #18181C; border-radius: 28px; padding: 16px 40px; }
+.cs-bloque { padding: 32px 0; border-bottom: 1px solid rgba(251,255,238,.08); }
+.cs-bloque:last-child { border-bottom: 0; }
+.cs-bloque .cs-sec__titulo { margin: 0 0 16px; font-size: 13px; }
+.cs-lead { margin: 0; max-width: 820px; font: 500 30px/1.18 'Geist', sans-serif; letter-spacing: -.03em; color: rgba(251,255,238,.6); text-wrap: balance; }
+.cs-lead--crema { color: #FBFFEE; }
+.cs-relato2 .cs-pasos { margin-top: 24px; }
+.cs-relato2 .cs-cifras b { font-size: 72px; }
+.cs-mas__titulo { margin: 0; font: 500 44px/1 'Geist', sans-serif; letter-spacing: -.045em; }
+@media (max-width: 900px) {
+  .cs-lunar { grid-template-columns: 1fr; }
+  .cs-lunar__fija { position: static; min-height: 0; }
+  .cs-pieza--primera { height: auto; }
+}
+/* Columna fija: más baja para que los datos queden por encima de la franja de desenfoque; entrada una sola vez */
+.cs-lunar__fija { min-height: calc(85vh - 104px); }
+@keyframes cs-entra { from { opacity: 0; transform: translateY(24px); filter: blur(10px); } }
+.cs-entra { animation: cs-entra .9s cubic-bezier(.16,1,.3,1) both; }
+.cs-entra--2 { animation-delay: .1s; }
+.cs-entra--3 { animation-delay: .2s; }
+
+/* Columna fija v3 (14-dic): título proporcionado, fila de arriba alineada, concepto destacado,
+   altura natural (sin estirar hasta abajo) y capacidades en su propia fila */
+.cs-lunar__fija { min-height: 0; padding: 26px 30px 30px; }
+.cs-lunar__top { margin-bottom: 36px; }
+.cs-lunar__top .or-tag, .cs-lunar__top .cs-volver { margin: 0; line-height: 1; font-size: 12px; }
+.cs-lunar__titulo { font-size: clamp(48px, 4.6vw, 80px); line-height: .88; }
+.cs-lunar__concepto { margin: 22px 0 0; font: 500 20px/1.25 'Geist', sans-serif; letter-spacing: -.02em; color: #FBFFEE; }
+.cs-lunar__desc { margin-top: 10px; font-size: 14px; color: rgba(251,255,238,.6); }
+.cs-lunar__datos { margin: 0; padding-top: 28px; }
+.cs-lunar__datos div { padding: 12px 0; }
+.cs-lunar__caps { padding: 14px 0 0; }
+.cs-lunar__caps p { margin: 0 0 10px; font: 500 11px 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(251,255,238,.45); }
+.cs-lunar__caps .cs-caps { justify-content: flex-start; }
+
+/* Comentarios del cliente en tarjetas */
+.cs-coment { margin-top: 16px; }
+.cs-coment__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cs-coment__card { position: relative; background: #18181C; border: 1px solid rgba(251,255,238,.06); border-radius: 28px; padding: 30px 30px 26px; display: flex; flex-direction: column; gap: 28px; min-height: 300px; }
+.cs-coment__comillas { font: 800 72px/.6 'Klein Condensed', 'Archivo', sans-serif; color: #4141FF; height: 30px; }
+.cs-coment__txt { margin: 0; flex: 1; font: 400 18px/1.5 'Geist', sans-serif; letter-spacing: -.01em; color: rgba(251,255,238,.88); }
+.cs-coment__pie { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(251,255,238,.08); }
+.cs-coment__avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; background: color-mix(in srgb, #4141FF 22%, #0b0b0d); color: #8f8fff; font: 700 13px 'Geist', sans-serif; letter-spacing: .02em; }
+.cs-coment__pie b { display: block; font: 500 14px 'Geist', sans-serif; color: #FBFFEE; }
+.cs-coment__pie em { display: block; margin-top: 3px; font: 500 11px 'Geist Mono', monospace; font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: rgba(251,255,238,.45); }
+@media (max-width: 900px) { .cs-coment__grid { grid-template-columns: 1fr; } }
+/* El reto / el criterio / la solución en tres tarjetas */
+.cs-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cs-tres__card { background: #18181C; border: 1px solid rgba(251,255,238,.06); border-radius: 28px; padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 40px; min-height: 260px; }
+.cs-tres__etq { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 500 12px 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(251,255,238,.55); }
+.cs-tres__etq .or-mono { color: rgba(251,255,238,.35); }
+.cs-tres__etq .cs-nota { font-size: 10px; padding: 4px 8px; }
+.cs-tres__txt { margin: auto 0 0; font: 500 20px/1.3 'Geist', sans-serif; letter-spacing: -.02em; color: rgba(251,255,238,.62); }
+.cs-tres__card--crema .cs-tres__txt { color: #FBFFEE; }
+@media (max-width: 900px) { .cs-tres { grid-template-columns: 1fr; } }
+/* Pieza principal (14-dic): completa, sin recortar; margen interno sobre fondo negro sencillo */
+.cs-pieza--primera { height: calc(100vh - 104px); background: #000; padding: 28px; display: flex; align-items: center; justify-content: center; }
+.cs-pieza--primera video, .cs-pieza--primera img { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+/* Verticales de a dos: fila flexible (mismo alto, cada una con su ancho) */
+.cs-pares { display: flex; gap: 16px; align-items: flex-start; }
+.cs-pares .cs-pieza { min-width: 0; }
+.cs-pares .cs-pieza img, .cs-pares .cs-pieza video { width: 100%; height: auto; }
+/* Distintivos B. (diseño de Yiss, .bt-tag) también en las páginas de casos */
+.cs .bt-tag { display: inline-flex; align-items: center; --s: .4; color: var(--ac); flex: none; }
+.cs .bt-c { width: calc(88px * var(--s)); height: calc(88px * var(--s)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+.cs .bt-c b { font: 800 calc(38px * var(--s))/1 'Geist', sans-serif; letter-spacing: -.04em; padding-left: calc(3px * var(--s)); }
+.cs .bt-n { width: calc(13px * var(--s)); height: calc(26px * var(--s)); margin: 0 -1px; flex: none; }
+.cs .bt-p { height: calc(88px * var(--s)); border-radius: 100px; display: flex; align-items: center; justify-content: center; padding: 0 calc(34px * var(--s)); flex: none; }
+.cs .bt-p span { font: 600 calc(44px * var(--s))/1 'Geist', sans-serif; letter-spacing: -.035em; transform: translate(.02em, -.07em); }
+.cs .bt-tag.bt-dark .bt-c, .cs .bt-tag.bt-dark .bt-n, .cs .bt-tag.bt-dark .bt-p { background: color-mix(in srgb, var(--ac) 20%, #0b0b0d); }
+.cs-lunar__caps .cs-caps { gap: 8px; }
+/* Tarjetas (auditoría 14-dic): las portadas cuadradas o verticales no se recortan; se ven completas sobre negro */
+.cs-card__media { background: #000; }
+.cs-card__media img { object-fit: contain; padding: 16px; }
+/* Columna del caso: más margen interno para que la información respire */
+.cs-lunar__fija { padding: 38px 44px 44px; }
+.cs-lunar__top { margin-bottom: 44px; }
+/* Portadas de tarjeta ya compuestas en 16:10: llenan la tarjeta sin margen */
+.cs-card__media img.cs-card__img { object-fit: cover; padding: 0; }
+/* Título del caso más pequeño, para dar espacio a la información */
+.cs-lunar__titulo { font-size: clamp(40px, 3.4vw, 60px); line-height: .9; }
+/* Tarjeta: el reto en gris y la solución en crema (fórmula problema → solución) */
+.cs-card__reto { margin-top: 16px; font-size: 15px; color: rgba(251,255,238,.55); }
+.cs-card__sol { margin: 6px 0 0; max-width: 560px; font: 500 16px/1.45 'Geist', sans-serif; color: #FBFFEE; }
+
+/* ── Auditoría visual 14-dic ── */
+/* Primera pieza: caja con la forma de la pieza; verticales/cuadradas sobre su propio fondo desenfocado */
+.cs-primera { position: relative; margin: 0; border-radius: 28px; overflow: hidden; background: #000; height: calc(100vh - 104px); display: flex; align-items: center; justify-content: center; }
+.cs-primera__fondo { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(40px) saturate(1.15) brightness(.55); transform: scale(1.1); }
+.cs-primera__medio { position: relative; max-width: calc(100% - 64px); max-height: calc(100% - 64px); width: auto; height: auto; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.cs-primera--ancha { height: auto; }
+.cs-primera--ancha .cs-primera__fondo { display: none; }
+.cs-primera--ancha .cs-primera__medio { max-width: 100%; max-height: none; width: 100%; border-radius: 0; box-shadow: none; display: block; }
+
+/* Tarjetas del relato: etiquetas alineadas, texto debajo de la etiqueta (sin vacío), más contraste */
+.cs-tres__card { min-height: 0; gap: 22px; padding: 26px 28px 30px; }
+.cs-tres__etq { min-height: 22px; line-height: 1; }
+.cs-tres__etq .cs-nota { padding: 4px 8px; line-height: 1; font-size: 10px; }
+.cs-tres__txt { margin: 0; font-size: 19px; line-height: 1.35; color: rgba(251,255,238,.78); }
+.cs-tres__card--crema .cs-tres__txt { color: #FBFFEE; }
+
+/* Comentarios: uno solo = tarjeta ancha destacada; dos = dos columnas */
+.cs-coment__grid--1 { grid-template-columns: 1fr; }
+.cs-coment__grid--2 { grid-template-columns: repeat(2, 1fr); }
+.cs-coment__grid--1 .cs-coment__card { min-height: 0; padding: 40px 48px 34px; display: grid; grid-template-columns: 72px 1fr; column-gap: 24px; row-gap: 28px; }
+.cs-coment__grid--1 .cs-coment__comillas { font-size: 110px; height: 60px; }
+.cs-coment__grid--1 .cs-coment__txt { font-size: 26px; line-height: 1.4; letter-spacing: -.02em; max-width: 1000px; color: #FBFFEE; }
+.cs-coment__grid--1 .cs-coment__pie { grid-column: 2; }
+/* Bento de la primera pantalla: filas centradas sobre el fondo desenfocado, piezas completas con esquinas redondas */
+.cs-bento__filas { position: relative; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.cs-bento__fila { display: flex; gap: 14px; justify-content: center; }
+.cs-bento__celda { border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.4); background: #000; }
+.cs-bento__celda video, .cs-bento__celda img { width: 100%; height: 100%; display: block; object-fit: cover; }
+/* Grilla pareja de la primera pantalla (tableros de Yiss): fondo negro, mismo espacio, esquinas suaves */
+.cs-grilla { background: #000; }
+.cs-grilla__red { display: grid; gap: 12px; justify-content: center; align-content: center; }
+.cs-grilla__red img { display: block; object-fit: cover; border-radius: 10px; }
+/* Encabezado de Proyectos compacto (14-dic): título claro, bajada al lado y filtros dentro */
+.cs-cab--lista { padding: 32px 44px 32px; }
+.cs-cab--lista .cs-cab__top { margin-bottom: 40px; }
+.cs-cab__fila { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.cs-cab--lista .cs-titulo { font-size: clamp(64px, 7vw, 120px); }
+.cs-cab--lista .cs-bajada { margin: 0 0 10px; max-width: 460px; font-size: 20px; }
+.cs-cab--lista .cs-filtros { margin: 36px 0 0; padding: 0; }
+.cs-cab--lista { margin-bottom: 16px; }
+.cs-card__cats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.cs-card__cats em { font: 500 12px 'Geist', sans-serif; font-style: normal; padding: 5px 10px; border-radius: 999px; background: rgba(251,255,238,.07); color: rgba(251,255,238,.75); }
+/* Video de Vimeo/YouTube en la primera pantalla: 16:9 a todo el ancho */
+.cs-embed { aspect-ratio: 16 / 9; height: auto; }
+.cs-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Encabezado de Proyectos con la esfera que gira de fondo, oscurecida para que el texto se lea */
+.cs-cab--lista { position: relative; overflow: hidden; isolation: isolate; }
+.cs-cab__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .9; }
+.cs-cab--lista::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(24,24,28,.92) 0%, rgba(24,24,28,.7) 45%, rgba(24,24,28,.2) 100%); }
+
+/* Premio debajo de las cifras (14-dic) */
+.cs-premio { margin: 28px 0 0; padding-top: 20px; border-top: 1px solid rgba(251,255,238,.1); font: 500 16px/1.4 'Geist', sans-serif; color: #FBFFEE; display: flex; align-items: center; gap: 10px; }
+.cs-premio::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4141FF; box-shadow: 0 0 12px #4141FF; }

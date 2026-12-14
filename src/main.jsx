@@ -1,13 +1,5 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
-import { I18nProvider } from './i18n/index.jsx'
+import App from './v4/App.jsx'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <I18nProvider>
-      <App />
-    </I18nProvider>
-  </StrictMode>,
-)
+// Web v4 (14-dic-2026). La web anterior sigue en src/App.jsx por si hay que volver.
+createRoot(document.getElementById('root')).render(<App />)

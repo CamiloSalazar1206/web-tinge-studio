@@ -1,1 +1,9 @@
-/*    /index.html   200
+# Web v4 (14-dic-2026): las páginas usan rutas con # (#/tinge-casos, #/tinge-caso/<slug>, #/tinge-precios).
+# Las direcciones de la web anterior llevan a su página nueva. Netlify conserva el ?r=… del correo.
+/precios               /#/tinge-precios          301
+/proyectos             /#/tinge-casos            301
+/work                  /#/tinge-casos            301
+/proyecto/brand-hub     /#/tinge-caso/warner-tv-brand-hub 301
+/proyecto/:slug        /#/tinge-caso/:slug       301
+/contact               /#/tinge-final            301
+/*                     /index.html               200
